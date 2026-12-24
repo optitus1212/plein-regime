@@ -1,0 +1,26 @@
+// Accessoires du Thermomix : ce que possède la personne, recettes compatibles et étapes adaptées. Réglages du disque et de l'éplucheur : notices Vorwerk.
+const ACC={var:['Varoma','Cuisson vapeur sur deux étages','fourni'],pan:['Panier de cuisson','Riz, œufs, légumes, égouttage','fourni'],pap:['Fouet papillon','Crèmes, blancs en neige, mousses','fourni'],dis:['Découpe-Minute','Le disque qui tranche et râpe : pommes de terre, carottes, oignons'],epl:['Couvre-lame éplucheur','Épluche les pommes de terre dans le bol'],spi:['Découpe-Spirale','Spaghettis et tagliatelles de légumes']};
+const accM=()=>S.profile.acc||['var','pan','pap'],aAcc=k=>accM().includes(k),mTM=()=>S.profile.tm||'TM6';
+const DISQ=new Set(['carotte','courgette','concombre','pdt','patdouce','betterave','celeri','oignon','poireau','champi','chou','chourouge','fenouil','poivron','navet','panais','radis','pomme','echalote','comte','parmesan','emmental','bruxelles']),RAPN=new Set(['poivron','fenouil','poireau','champi']),SPIR=new Set(['courgette','carotte','betterave','concombre','patdouce','pdt']);
+const cods=r=>(DET[r.id]?.M||'').split(';').filter(Boolean).map(x=>x.trim().split(' '));
+const discR=r=>cods(r).filter(([i,c])=>DISQ.has(i)&&(['em','ro'].includes(c)||c==='ra'&&!RAPN.has(i))).map(([i,c])=>[i,c==='ra'?'râpé épais':c==='em'?'tranches fines':'tranches épaisses']);
+const accC={};
+function besoinA(r){if(accC[r.id])return accC[r.id];const T=DET[r.id]?.T||r.cook.tm?.[1]||'',t=nrm(T.replace(/<[^>]*>/g,' ')+' '+(T.includes('#rizT')||T.includes('#oeufdur')?'panier':'')),o={};if(!T)return accC[r.id]=o;
+  if(/varoma/.test(t.replace(/\/ varoma/g,'')))o.var=1;if(/panier/.test(t))o.pan=1;if(/papillon/.test(t))o.pap=1;o.rien=!o.var&&!o.pan&&!o.pap?1:0;
+  if(discR(r).length)o.dis=1;if(r.ing.some(([i,q])=>i==='pdt'&&q>=120)&&!/nouvelles|avec la peau|sans les eplucher/.test(nrm(r.name+r.pre+T)))o.epl=1;if(cods(r).some(([i,c])=>SPIR.has(i)&&['ro','la','ba','ra'].includes(c))&&r.slot==='plat')o.spi=1;return accC[r.id]=o}
+const manqueA=r=>['var','pan','pap'].filter(k=>besoinA(r)[k]&&!aAcc(k));
+for(const k of[...Object.keys(ACC),'rien'])RF['a_'+k]=r=>!!besoinA(r)[k]&&!manqueA(r).length;
+// étapes ajoutées en tête de recette quand l'accessoire est dans le placard
+function accE(r,n){const o=[],B=besoinA(r),M=mTM();
+  if(aAcc('epl')&&B.epl)o.push(lire1(`Épluche au bol: Couvre-lame éplucheur en place, pommes de terre lavées, 800 g au maximum, et 600 g d’eau. ${M==='TM5'?'Panier à la place du gobelet <4 min/v4>':'Lance le mode Épluchage, ou règle <4 min/v4>'}. Rince et retire les petits yeux au couteau.`,n));
+  if(aAcc('dis')&&B.dis){const g={};for(const [i,c] of discR(r))(g[c]=g[c]||[]).push(FOOD[i][0].toLowerCase());const T=/râp|émince|hache/i.test(DET[r.id]?.T||'');
+    o.push(lire1(`Tranche au disque: Bol vide et sec, axe, panier, puis disque. ${up1(Object.entries(g).map(([c,l])=>l.join(', ')+' en '+(c==='râpé épais'?'râpé épais':c)).join(' ; '))}. ${M==='TM5'?`Pousse doucement <1 min/v4>${g['tranches fines']?', en sens inverse pour les tranches fines':''}`:M==='TM7'?'Lance le mode Trancher et râper, il s’arrête seul au bout d’une minute':'Lance le mode Découpe, il s’arrête seul au bout d’une minute'}. 800 g au maximum.${T?' Tu peux sauter l’étape où le bol les hache.':''}`,n))}
+  return o}
+const spiT=r=>aAcc('spi')&&besoinA(r).spi?`<div class="tip"><b>Avec la Découpe-Spirale</b>${up1(cods(r).filter(([i,c])=>SPIR.has(i)&&['ro','la','ba','ra'].includes(c)).map(([i])=>FOOD[i][0].toLowerCase()).join(', '))} : disque 1 pour des tagliatelles, disque 2 pour des spaghettis. Morceaux de 4 à 10 cm, 5 cm de diamètre au plus, puis 2 à 3 minutes à la poêle.</div>`:'';
+A.accs=()=>sheet(`<h2>Mon Thermomix</h2><label for="tmm">Modèle</label><select id="tmm" data-c="tmm">${opt({TM5:'TM5',TM6:'TM6',TM7:'TM7'},mTM())}</select><h3>Mes accessoires</h3><p>Coche ce que tu as. Les recettes s’adaptent et les filtres apparaissent.</p><ul class="l acl">${Object.entries(ACC).map(([k,[t,s,f]])=>`<li><button data-a="acc1" data-v="${k}" aria-pressed="${aAcc(k)}"><i>${ic('coche')}</i><span><b>${t}</b><small>${s}${f?', fourni avec la machine':''}</small></span></button></li>`).join('')}</ul><div class="row">${btn('close','Terminé','','p wide')}</div>`);
+A.acc1=k=>{const l=accM();S.profile.acc=l.includes(k)?l.filter(x=>x!==k):[...l,k];S.profile.accv=1;save('profile');const t=dlg.scrollTop;A.accs();dlg.scrollTop=t;render()};
+C.tmm=t=>{S.profile.tm=t.value;save('profile');render()};
+// bloc « Mon Thermomix » en tête des recettes
+const accRow=()=>{if(!S.profile.app.includes('tm'))return'';const F0=ui.rfs||[],K=[...Object.keys(ACC).filter(aAcc),'rien'],n=k=>recs().filter(r=>RF['a_'+k](r)).length;
+  return`<div class="th2 acr"><h2>Mon Thermomix ${mTM()}</h2><button data-a="accs">Mes accessoires</button></div><div class="sc">${K.sort((a,b)=>F0.includes('a_'+b)-F0.includes('a_'+a)).map(k=>`<button class="b sm" data-a="rf" data-v="a_${k}" aria-pressed="${F0.includes('a_'+k)}">${k==='rien'?'Sans accessoire':ACC[k][0]} <small>${n(k)}</small></button>`).join('')}</div>${S.profile.accv?'':`<p><small>Tu as le disque pour trancher, l’éplucheur ou la spirale ? Coche-les dans Mes accessoires.</small></p>`}`};
+ACT.push(['Cuisiner','Mes accessoires Thermomix','accs','','varoma disque decoupe minute eplucheur spirale papillon panier tm5 tm6 tm7']);
