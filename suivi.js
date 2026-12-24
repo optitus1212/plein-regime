@@ -1,6 +1,6 @@
 // Suivi : corps, nutrition, performances, budget
 const eatD=()=>Object.keys(S.days).filter(d=>eaten(S.days[d]).k>0).sort();
-V.suivi=()=>`<div class="w"><div class="top"><h1>${ui.su==='tableau'?'Mon bilan':SU[ui.su]}</h1>${ib('settings','reg','Réglages')}</div>${tabs('su',suT(),ui.su)}${({tableau:tableauV,corps:corpsV,nutri:nutriV,perf:perfV,budget:budgetV})[ui.su]()}</div>`;
+V.suivi=()=>`<div class="w"><div class="top"><h1>${ui.su==='tableau'?'Mon bilan':SU[ui.su]}</h1>${ib('settings','reg','Réglages')}</div>${tabs('su',suTx?suTx():suT(),ui.su)}${({tableau:tableauV,corps:corpsV,nutri:nutriV,perf:perfV,budget:budgetV})[ui.su]()}</div>`;
 A.su=v=>{if(v==='jour'){ui.tab='jour';ui.date=today()}else{ui.tab='suivi';ui.su=v}go()};
 function corpsV(){const D=Object.keys(S.days).sort(),W=D.filter(d=>S.days[d].weight).map(d=>[d,S.days[d].weight]),T=targets(S.profile),r=realTdee(S.days),go1=S.profile.cible;let adv='',proj='';
   if(r){const want={perte:-.005*S.profile.poids,maintien:0,prise:.0025*S.profile.poids}[T.goal],gap=clamp(Math.round((want-r.week)*7700/7/50)*50,-200,200);

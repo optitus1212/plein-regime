@@ -183,6 +183,15 @@ a.ib{display:block;color:var(--ink)}a.b{text-decoration:none;color:var(--ink)}.c
 .et7 li::before{display:none}.et7 li{padding:8px 0!important}
 #sheet .v3{width:calc(100% + 40px)}.mf h1{color:var(--ink)}
 
+/* 7.1 : compléments */
+.ic7{font-size:17px;color:var(--txt)}.cpl li{gap:10px}.cpl li>button{flex:1;border:0;background:none;padding:4px 0;text-align:left;display:grid;justify-items:start;gap:4px}.cpl li>button>b{font-weight:550;font-size:17px;letter-spacing:-.015em}.cpl em{font-style:normal;font-size:13px;font-weight:500;color:var(--ok);margin-left:8px}.cpl em svg{width:14px;height:14px;vertical-align:-2px;margin-right:2px;stroke-width:3}
+.nc{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--mute);margin-top:3px}.nc i{width:16px;height:5px;border-radius:3px;background:rgb(var(--w)/.16)}.nc i:last-of-type{margin-right:5px}.n1 i:first-child,.n2 i:nth-child(-n+2),.n3 i{background:var(--ok)}.n0{color:var(--acc)}.n0 i{background:var(--acc)}
+.vc{font-size:14px;font-weight:500;padding:4px 11px;border-radius:20px;margin-top:4px;background:rgb(var(--w)/.08);color:var(--ink)}.vc.non{background:var(--act);color:#fff}
+.hc7{margin:28px 0 4px;font-size:20px}.hc7 small{font-size:15px;color:var(--mute);letter-spacing:0;display:block;font-weight:400;margin-top:2px}.lead{font-size:18px;margin-top:-4px}.asc{display:flex;gap:14px;overflow-x:auto;margin:10px -20px 6px;padding:2px 20px;scrollbar-width:none}.asc span{flex:none;width:76px;text-align:center}.asc .vi{width:76px;height:76px;border-radius:22px;object-fit:cover;display:block;margin-bottom:6px}.asc small{display:block;font-size:13px;line-height:1.25}
+.ck7 .pt{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none;margin:8px 6px 0}
+.ck7.no .pt{background:var(--acc)}
+.h7c{font-size:min(36px,9vw)}
+
 #inst{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
 .inst{max-width:420px;width:100%;text-align:center}.inst img{border-radius:20px;margin:0 auto 18px;display:block}.inst h1{margin:0 0 8px}.inst p{color:var(--mute);margin:0 0 22px}
 .inst ol{list-style:none;margin:0 0 22px;padding:0;text-align:left;display:grid;gap:10px}.inst li{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:14px 16px;margin:0}.inst li::before{content:none}.inst li svg{flex:none;width:28px;height:28px;color:var(--act)}.inst li b,.inst li small{display:block}

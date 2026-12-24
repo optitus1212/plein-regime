@@ -1,7 +1,7 @@
 // Accueil cuisine et tableau de bord
 SUB={accueil:'Cuisine',...SUB};
 const CUIS={accueil:'Aujourd’hui',semaine:'Ma semaine',recettes:'Recettes',batch:'Batch cooking'},COUR={courses:'Ma liste',ingr:'Ingrédients',frigo:'Mon frigo'};
-const suT=()=>niv()==='deb'&&!['nutri','perf','budget'].includes(ui.su)?{tableau:SU.tableau,jour:SU.jour,corps:SU.corps}:SU;
+let suTx=null;const suT=()=>niv()==='deb'&&!['nutri','perf','budget'].includes(ui.su)?{tableau:SU.tableau,jour:SU.jour,corps:SU.corps}:SU;
 const SU={tableau:'Tableau de bord',jour:'Journal',corps:'Corps',nutri:'Nutrition',perf:'Performances',budget:'Budget'};
 IC.panier='<path d="M4 9h16l-1.600 10H5.600zM8.500 9l2-5M15.500 9l-2-5M9.500 13v3M14.500 13v3"/>';IC.toque='<path d="M7 19h10M7 19v-5.500A4 4 0 018 6a4.500 4.500 0 018 0 4 4 0 011 7.500V19M10 15v-2M14 15v-2"/>';IC.minut='<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 3h5"/>';
 const restes=()=>{const d=today(),T=tgt(d),e=eaten(S.days[d]);return{T,e,k:T.kcal-e.k,p:T.P-e.p}};

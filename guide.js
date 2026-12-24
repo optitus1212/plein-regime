@@ -65,8 +65,9 @@ recup:['La récupération','Pour chaque muscle, une estimation de ce qui est dé
 maman:['Grossesse et après','Tes séances changent toutes seules à chaque étape.',['Demande d’abord l’accord de ta sage-femme ou de ton médecin.','Les signes d’arrêt sont toujours affichés sur cette page.','Les recettes à éviter disparaissent de ta semaine pendant la grossesse.']],
 exos:['Les exercices','127 mouvements animés, avec installation, geste et erreurs.',['Filtre par muscle ou cherche par matériel.','Dans une fiche, tourne le corps avec le doigt et ralentis le geste.']],
 tableau:['Ton bilan','Une seule courbe compte : ton poids de tendance, pas la pesée du jour.',['Fixe un poids visé pour obtenir une date d’arrivée.','Les anneaux montrent ta semaine. Ouvre les blocs du dessous pour le détail.']],
+compl:['Les compléments','Trente produits classés par niveau de preuve.',['Indique ta situation : les fiches t’alertent si un produit ne te convient pas.','Filtre par objectif, puis ouvre une fiche pour la dose et les précautions.']],
 jour:['Ton journal','Tout ce que tu as mangé, bu et fait aujourd’hui.',['Le + ajoute un aliment, un produit scanné ou un repas du plan.','Change de jour avec les flèches.']]};
-const ecran=()=>ui.tab==='repas'?ui.sub:ui.tab==='sport'?ui.sp:ui.tab==='suivi'?'tableau':ui.tab==='live'?'muscu':ui.tab;
+const ecran=()=>ui.tab==='repas'?ui.sub:ui.tab==='sport'?ui.sp:ui.tab==='suivi'?ui.su==='compl'?'compl':'tableau':ui.tab==='live'?'muscu':ui.tab;
 A.aide=()=>{const x=AID[ecran()]||AID.accueil;sheet(`<h2>${x[0]}</h2><p>${x[1]}</p><ul class="pc">${x[2].map(t=>`<li>${t}</li>`).join('')}</ul><div class="grid" style="margin-top:22px">${btn('tuto','Visite guidée','','p wide')}${btn('guide','Mes premiers pas','','wide')}${btn('cherche','Chercher une action','','wide')}${btn('niveau','Changer de niveau : '+NIVO[niv()].toLowerCase(),'','wide')}</div>`)};
 
 // ---------- visite guidée : l'écran s'assombrit autour de l'élément expliqué
